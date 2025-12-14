@@ -10,13 +10,19 @@ import { ApiError } from '@/types/backend/apiRequest.type';
 import { buildEndpointUrl } from '@/utils/buildEndpoinUrl';
 
 async function getAuthHeaders(): Promise<HeadersInit> {
-  const cookieStore = await cookies();
-  const token = cookieStore.get('api_token')?.value;
+  try {
+    const cookieStore = await cookies();
+    const token = cookieStore.get('api_token')?.value;
 
-  return {
-    'Content-Type': 'application/json',
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-  };
+    return {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    };
+  } catch {
+    return {
+      'Content-Type': 'application/json',
+    };
+  }
 }
 
 export async function apiRequest<T>(

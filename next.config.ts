@@ -8,6 +8,14 @@ const baseConfig: NextConfig = {
   devIndicators: {
     position: 'bottom-right',
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '**',
+      },
+    ],
+  },
   poweredByHeader: false,
   reactStrictMode: true,
   reactCompiler: true,

@@ -6,6 +6,7 @@
 
 import type { ApiResponse, Pet, PetStatus } from '@/types/backend';
 import type { RequestConfig } from '@/types/backend/apiRequest.type';
+import { apiLogger } from '@/libs/Logger';
 import { API_ENDPOINTS } from '@/types/backend';
 import { buildEndpointUrl } from '@/utils/buildEndpoinUrl';
 import { apiRequest } from './base.api';
@@ -25,6 +26,8 @@ export async function addPet(pet: Pet, config?: RequestConfig): Promise<Pet> {
 };
 
 export async function findPetsByStatus(status: PetStatus, config?: RequestConfig): Promise<Pet[]> {
+  apiLogger.info(`findPetsByStatus: ${status}`);
+  console.warn(`findPetsByStatus: ${status}`);
   return apiRequest<Pet[]>(API_ENDPOINTS.pet.findPetsByStatus, {
     queryParams: { status },
     config: {

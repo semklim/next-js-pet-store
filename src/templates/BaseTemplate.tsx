@@ -1,5 +1,7 @@
 import { useTranslations } from 'next-intl';
-import { AppConfig } from '@/utils/AppConfig';
+import Link from 'next/link';
+import { Separator } from '@/components/ui/shadcn/separator';
+import { AppConfig } from '@/config/AppConfig';
 
 export const BaseTemplate = (props: {
   leftNav: React.ReactNode;
@@ -9,47 +11,62 @@ export const BaseTemplate = (props: {
   const t = useTranslations('BaseTemplate');
 
   return (
-    <div className="w-full px-1 text-gray-700 antialiased">
-      <div className="mx-auto max-w-screen-md">
-        <header className="border-b border-gray-300">
-          <div className="pt-16 pb-8">
-            <h1 className="text-3xl font-bold text-gray-900">
-              {AppConfig.name}
-            </h1>
-            <h2 className="text-xl">{t('description')}</h2>
-          </div>
-
-          <div className="flex justify-between">
-            <nav aria-label="Main navigation">
-              <ul className="flex flex-wrap gap-x-5 text-xl">
+    <div className="flex min-h-screen flex-col">
+      <header className="sticky top-0 z-50 w-full border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container flex h-16 items-center justify-between">
+          <div className="flex items-center gap-8">
+            <Link href="/" className="flex items-center space-x-2">
+              <span className="text-xl font-bold">{AppConfig.name}</span>
+            </Link>
+            <nav className="hidden md:flex" aria-label="Main navigation">
+              <ul className="flex items-center gap-6">
                 {props.leftNav}
               </ul>
             </nav>
-
-            <nav>
-              <ul className="flex flex-wrap gap-x-5 text-xl">
-                {props.rightNav}
-              </ul>
-            </nav>
           </div>
-        </header>
 
-        <main>{props.children}</main>
+          <nav>
+            <ul className="flex items-center gap-4">
+              {props.rightNav}
+            </ul>
+          </nav>
+        </div>
+      </header>
 
-        <footer className="border-t border-gray-300 py-8 text-center text-sm">
-          {`© Copyright ${new Date().getFullYear()} ${AppConfig.name}. `}
-          {t.rich('made_with', {
-            author: () => (
-              <a
-                href="https://nextjs-boilerplate.com"
-                className="text-blue-700 hover:border-b-2 hover:border-blue-700"
-              >
-                Next.js Boilerplate
-              </a>
-            ),
-          })}
-        </footer>
+      <div className="flex-1 px-4">
+        {props.children}
       </div>
+
+      <footer className="mt-auto border-t bg-muted/30 px-4">
+        <div className="container py-8">
+          <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
+            <div className="text-center md:text-left">
+              <p className="text-sm font-semibold">{AppConfig.name}</p>
+              <p className="text-sm text-muted-foreground">{t('description')}</p>
+            </div>
+
+            <Separator className="md:hidden" />
+
+            <div className="text-center text-sm text-muted-foreground md:text-right">
+              <p>
+                {`© ${new Date().getFullYear()} ${AppConfig.name}. All rights reserved.`}
+              </p>
+              <p className="mt-1">
+                {t.rich('made_with', {
+                  author: () => (
+                    <a
+                      href="https://nextjs-boilerplate.com"
+                      className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+                    >
+                      Next.js Boilerplate
+                    </a>
+                  ),
+                })}
+              </p>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };

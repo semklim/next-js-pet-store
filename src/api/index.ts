@@ -3,7 +3,8 @@
  */
 
 export * from './base.api';
-export * from './pet.api';
+export * as petApi from './pet.api';
+
 export * from './revalidate';
-export * from './store.api';
-export * from './user.api';
+export * as storeApi from './store.api';
+export * as userApi from './user.api';
