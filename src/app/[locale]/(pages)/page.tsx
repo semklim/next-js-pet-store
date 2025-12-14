@@ -4,10 +4,6 @@ import { getPaginatedPetsAction } from '@/app/actions/pet.actions';
 import { PetCatalogWidget } from '@/components/widgets/pet-catalog/PetCatalogWidget';
 import { AppConfig } from '@/config/AppConfig';
 
-export const revalidate = 300;
-export const dynamic = 'force-static';
-export const dynamicParams = true;
-
 type HomePageProps = {
   params: Promise<{ locale: string }>;
 };

@@ -6,7 +6,6 @@
 
 import type { ApiResponse, Pet, PetStatus } from '@/types/backend';
 import type { RequestConfig } from '@/types/backend/apiRequest.type';
-import { apiLogger } from '@/libs/Logger';
 import { API_ENDPOINTS } from '@/types/backend';
 import { buildEndpointUrl } from '@/utils/buildEndpoinUrl';
 import { apiRequest } from './base.api';
@@ -26,22 +25,24 @@ export async function addPet(pet: Pet, config?: RequestConfig): Promise<Pet> {
 };
 
 export async function findPetsByStatus(status: PetStatus, config?: RequestConfig): Promise<Pet[]> {
-  apiLogger.info(`findPetsByStatus: ${status}`);
-  console.warn(`findPetsByStatus: ${status}`);
+  const tags = [`${API_ENDPOINTS.pet.findPetsByStatus.operationId}-${status}`, ...(config?.tags || [])];
   return apiRequest<Pet[]>(API_ENDPOINTS.pet.findPetsByStatus, {
     queryParams: { status },
     config: {
       revalidate: 60,
+      tags,
       ...config,
     },
   });
 };
 
 export async function findPetsByTags(tags: string[], config?: RequestConfig): Promise <Pet[]> {
+  const tagsList = [API_ENDPOINTS.pet.findPetsByTags.operationId, ...(config?.tags || [])];
   return apiRequest<Pet[]>(API_ENDPOINTS.pet.findPetsByTags, {
     queryParams: { tags },
     config: {
       revalidate: 60,
+      tags: tagsList,
       ...config,
     },
   });

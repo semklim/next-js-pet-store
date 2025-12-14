@@ -2,7 +2,6 @@
 
 import type { Pet, PetStatus } from '@/types/backend';
 import { petApi } from '@/api';
-import { getCachedData, invalidateCache, setCachedData } from '@/services/petCache.service';
 import { mergeAndProcessPets } from '@/services/petDataProcessor.service';
 
 export type PetStatusFilter = PetStatus | 'all';
@@ -22,23 +21,18 @@ export type PetFilters = {
   pageSize: number;
 };
 
+/**
+ * Fetches all pets from all statuses and processes them
+ * Relies on Next.js fetch cache (configured in petApi.findPetsByStatus)
+ */
 async function fetchAllPetsAction(): Promise<Pet[]> {
-  const cached = getCachedData();
-  if (cached) {
-    return cached;
-  }
-
   const [available, pending, sold] = await Promise.all([
     petApi.findPetsByStatus('available'),
     petApi.findPetsByStatus('pending'),
     petApi.findPetsByStatus('sold'),
   ]);
 
-  const processed = mergeAndProcessPets([available, pending, sold]);
-
-  setCachedData(processed);
-
-  return processed;
+  return mergeAndProcessPets([available, pending, sold]);
 }
 
 export async function getPaginatedPetsAction({ status, page, pageSize }: PetFilters): Promise<PaginatedPetsResult> {
@@ -63,8 +57,4 @@ export async function getPaginatedPetsAction({ status, page, pageSize }: PetFilt
     hasNextPage: currentPage < pageCount,
     hasPrevPage: currentPage > 1,
   };
-}
-
-export async function invalidatePetsCacheAction(): Promise<void> {
-  invalidateCache();
 }
