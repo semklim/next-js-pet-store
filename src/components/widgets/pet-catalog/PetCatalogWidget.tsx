@@ -1,6 +1,6 @@
 'use client';
 
-import type { PaginatedPetsResult } from '@/app/actions/pet.actions';
+import type { PaginatedPetsResult } from '@/types/petCatalog.types';
 import { EmptyState } from '@/components/shared/empty-state/EmptyState';
 import { GridLayout } from '@/components/shared/GridLayout';
 import { Pagination } from '@/components/shared/pagination/Pagination';

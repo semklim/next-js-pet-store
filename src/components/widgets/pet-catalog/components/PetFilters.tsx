@@ -1,6 +1,6 @@
 'use client';
 
-import type { PetStatusFilter } from '../types/petCatalog.types';
+import type { PetStatusFilter } from '@/types/petCatalog.types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/shadcn/card';
 import { Label } from '@/components/ui/shadcn/label';
 

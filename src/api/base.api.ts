@@ -5,25 +5,24 @@
 
 import type { Endpoint } from '@/types/backend';
 import type { RequestConfig } from '@/types/backend/apiRequest.type';
-import { cookies } from 'next/headers';
 import { ApiError } from '@/types/backend/apiRequest.type';
 import { buildEndpointUrl } from '@/utils/buildEndpoinUrl';
 
-async function getAuthHeaders(): Promise<HeadersInit> {
-  try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get('api_token')?.value;
+// async function getAuthHeaders(): Promise<HeadersInit> {
+//   try {
+//     const cookieStore = await cookies();
+//     const token = cookieStore.get('api_token')?.value;
 
-    return {
-      'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    };
-  } catch {
-    return {
-      'Content-Type': 'application/json',
-    };
-  }
-}
+//     return {
+//       'Content-Type': 'application/json',
+//       ...(token ? { Authorization: `Bearer ${token}` } : {}),
+//     };
+//   } catch {
+//     return {
+//       'Content-Type': 'application/json',
+//     };
+//   }
+// }
 
 export async function apiRequest<T>(
   endpoint: Endpoint,
@@ -39,12 +38,11 @@ export async function apiRequest<T>(
 
   const url = buildEndpointUrl(endpoint, { params, queryParams });
 
-  const authHeaders = await getAuthHeaders();
+  // const authHeaders = await getAuthHeaders();
 
   const fetchOptions: RequestInit = {
     method: endpoint.method,
     headers: {
-      ...authHeaders,
       ...headers,
     },
     next: {

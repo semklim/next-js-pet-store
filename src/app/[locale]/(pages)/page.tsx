@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { getPaginatedPetsAction } from '@/app/actions/pet.actions';
 import { PetCatalogWidget } from '@/components/widgets/pet-catalog/PetCatalogWidget';
 import { AppConfig } from '@/config/AppConfig';
+import { PET_CATALOG_CONFIG } from '@/config/petCatalog.config';
+import { getPaginatedPets } from '@/services/petCatalog.service';
 
 type HomePageProps = {
   params: Promise<{ locale: string }>;
@@ -29,10 +30,10 @@ export default async function HomePage(props: HomePageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const initialData = await getPaginatedPetsAction({
+  const initialData = await getPaginatedPets({
     status: 'all',
     page: 1,
-    pageSize: 20,
+    pageSize: PET_CATALOG_CONFIG.DEFAULT_PAGE_SIZE,
   });
 
   return (

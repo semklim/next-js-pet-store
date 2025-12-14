@@ -1,6 +1,9 @@
-import type { PaginationState, PetStatusFilter } from '../types/petCatalog.types';
-import type { PaginatedPetsResult } from '@/app/actions/pet.actions';
 import type { Pet } from '@/types/backend';
+import type {
+  PaginatedPetsResult,
+  PaginationState,
+  PetStatusFilter,
+} from '@/types/petCatalog.types';
 import { useCallback, useState, useTransition } from 'react';
 import { getPaginatedPetsAction } from '@/app/actions/pet.actions';
 import { PET_CATALOG_CONFIG } from '@/config/petCatalog.config';

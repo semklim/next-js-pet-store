@@ -1,4 +1,4 @@
-import type { PaginationState } from '@/components/widgets/pet-catalog/types/petCatalog.types';
+import type { PaginationState } from '@/types/petCatalog.types';
 import { Button } from '@/components/ui/shadcn/button';
 
 type PaginationProps = {
