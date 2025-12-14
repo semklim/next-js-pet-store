@@ -30,6 +30,7 @@ export default async function HomePage(props: HomePageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
+  // Ті самі дані використовуються далі в client action, тому сторінка й навігація поводяться однаково.
   const initialData = await getPaginatedPets({
     status: 'all',
     page: 1,

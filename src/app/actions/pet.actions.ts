@@ -14,8 +14,8 @@ export type {
 } from '@/types/petCatalog.types';
 
 /**
- * Fetches all pets from all statuses and processes them
- * Relies on Next.js fetch cache (configured in petApi.findPetsByStatus)
+ * Отримує всі тварини з усіх статусів та обробляє їх
+ * Використовує кеш Next.js (налаштований в petApi.findPetsByStatus)
  */
 export async function fetchAllPetsAction(): Promise<Pet[]> {
   return fetchAllPets();

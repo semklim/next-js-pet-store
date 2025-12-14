@@ -9,7 +9,10 @@ import { petApi } from '@/api';
 import { PET_STATUSES } from '@/config/petCatalog.config';
 import { mergeAndProcessPets } from '@/services/petDataProcessor.service';
 
+// Сервіс акумулює всі звернення каталогу, щоб уникнути розбігу логіки між сторінками та server actions.
+
 export async function fetchAllPets(): Promise<Pet[]> {
+  // Три запити виконуються паралельно й кешуються за operationId, тому їх сміливо можна викликати під час ISR/SSG.
   const petsByStatus = await Promise.all(
     PET_STATUSES.map(status => petApi.findPetsByStatus(status)),
   );
@@ -22,6 +25,7 @@ export async function getPaginatedPets({
   page,
   pageSize,
 }: PetFilters): Promise<PaginatedPetsResult> {
+  // Працюємо з уже нормалізованою вибіркою — так пагінація і фільтри збігаються в усіх місцях використання.
   const allPets = await fetchAllPets();
 
   const filtered = status === 'all'
