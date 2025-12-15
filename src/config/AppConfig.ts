@@ -4,7 +4,7 @@ const localePrefix: LocalePrefixMode = 'as-needed';
 
 export const AppConfig = {
   name: 'PetStore',
-  locales: ['en', 'fr'],
-  defaultLocale: 'en',
+  locales: ['en', 'uk'],
+  defaultLocale: 'uk',
   localePrefix,
 };

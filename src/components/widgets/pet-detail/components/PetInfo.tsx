@@ -1,4 +1,5 @@
 import type { Pet } from '@/types/backend';
+import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/shadcn/badge';
 import { Separator } from '@/components/ui/shadcn/separator';
 
@@ -7,11 +8,18 @@ type PetInfoProps = {
 };
 
 export function PetInfo({ pet }: PetInfoProps) {
+  const t = useTranslations('PetInfo');
+  const tStatus = useTranslations('PetStatus');
+  const statusKey
+    = pet.status === 'available' || pet.status === 'pending' || pet.status === 'sold'
+      ? pet.status
+      : 'unknown';
+
   return (
     <div className="flex flex-col gap-4">
       {pet.id && (
         <div className="flex flex-col gap-1">
-          <span className="text-muted-foreground text-sm font-medium">Pet ID</span>
+          <span className="text-muted-foreground text-sm font-medium">{t('pet-id')}</span>
           <span className="text-foreground">{pet.id}</span>
         </div>
       )}
@@ -20,12 +28,12 @@ export function PetInfo({ pet }: PetInfoProps) {
         <>
           <Separator />
           <div className="flex flex-col gap-1">
-            <span className="text-muted-foreground text-sm font-medium">Category</span>
+            <span className="text-muted-foreground text-sm font-medium">{t('category')}</span>
             <span className="text-foreground">
-              {pet.category.name || 'Unknown'}
+              {pet.category.name || t('unknown')}
               {pet.category.id && (
                 <span className="text-muted-foreground text-sm ml-2">
-                  (ID: {pet.category.id})
+                  {t('category-id', { id: pet.category.id })}
                 </span>
               )}
             </span>
@@ -37,11 +45,11 @@ export function PetInfo({ pet }: PetInfoProps) {
         <>
           <Separator />
           <div className="flex flex-col gap-2">
-            <span className="text-muted-foreground text-sm font-medium">Tags</span>
+            <span className="text-muted-foreground text-sm font-medium">{t('tags')}</span>
             <div className="flex flex-wrap gap-2">
               {pet.tags.map((tag, index) => (
                 <Badge key={tag.id ?? index} variant="secondary">
-                  {tag.name || 'Unnamed'}
+                  {tag.name || t('unnamed')}
                 </Badge>
               ))}
             </div>
@@ -53,7 +61,7 @@ export function PetInfo({ pet }: PetInfoProps) {
         <>
           <Separator />
           <div className="flex flex-col gap-1">
-            <span className="text-muted-foreground text-sm font-medium">Status</span>
+            <span className="text-muted-foreground text-sm font-medium">{t('status')}</span>
             <div>
               <Badge
                 variant={
@@ -64,7 +72,7 @@ export function PetInfo({ pet }: PetInfoProps) {
                       : 'outline'
                 }
               >
-                {pet.status.charAt(0).toUpperCase() + pet.status.slice(1)}
+                {tStatus(statusKey)}
               </Badge>
             </div>
           </div>

@@ -1,4 +1,7 @@
+'use client';
+
 import type { Pet } from '@/types/backend';
+import { useTranslations } from 'next-intl';
 import NextImage from 'next/image';
 import { Badge } from '@/components/ui/shadcn/badge';
 import { Link } from '@/libs/I18nNavigation';
@@ -21,12 +24,19 @@ function getStatusColor(status?: string): 'default' | 'secondary' | 'destructive
 }
 
 export function PetCard({ pet }: PetCardProps) {
+  const t = useTranslations('PetCard');
+  const tStatus = useTranslations('PetStatus');
+
   const petId = pet.id ?? 0;
-  const petName = pet.name || 'Unknown Pet';
-  const categoryName = pet.category?.name || 'Uncategorized';
+  const petName = pet.name || t('unknown-pet');
+  const categoryName = pet.category?.name || t('uncategorized');
   const mainPhotoUrl = pet.photoUrls?.[0];
   const status = pet.status || 'unknown';
   const tags = pet.tags || [];
+  const statusKey
+    = status === 'available' || status === 'pending' || status === 'sold'
+      ? status
+      : 'unknown';
 
   return (
     <Link
@@ -69,7 +79,7 @@ export function PetCard({ pet }: PetCardProps) {
             {petName}
           </h3>
           <Badge variant={getStatusColor(status)}>
-            {status}
+            {tStatus(statusKey)}
           </Badge>
         </div>
 
@@ -84,7 +94,7 @@ export function PetCard({ pet }: PetCardProps) {
                 key={tag.id ?? index}
                 className="inline-flex items-center rounded-md bg-primary/10 px-2 py-1 text-xs font-medium text-primary"
               >
-                {tag.name || 'Tag'}
+                {tag.name || t('tag-fallback')}
               </span>
             ))}
             {tags.length > 3 && (

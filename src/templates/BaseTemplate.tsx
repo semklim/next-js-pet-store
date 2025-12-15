@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
 import { Separator } from '@/components/ui/shadcn/separator';
 import { AppConfig } from '@/config/AppConfig';
+import { Link } from '@/libs/I18nNavigation';
 
 export const BaseTemplate = (props: {
   leftNav: React.ReactNode;
@@ -9,6 +9,7 @@ export const BaseTemplate = (props: {
   children: React.ReactNode;
 }) => {
   const t = useTranslations('BaseTemplate');
+  const year = new Date().getFullYear();
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -18,7 +19,7 @@ export const BaseTemplate = (props: {
             <Link href="/" className="flex items-center space-x-2">
               <span className="text-xl font-bold">{AppConfig.name}</span>
             </Link>
-            <nav className="hidden md:flex" aria-label="Main navigation">
+            <nav className="hidden md:flex" aria-label={t('main-navigation')}>
               <ul className="flex items-center gap-6">
                 {props.leftNav}
               </ul>
@@ -49,10 +50,10 @@ export const BaseTemplate = (props: {
 
             <div className="text-center text-sm text-muted-foreground md:text-right">
               <p>
-                {`© ${new Date().getFullYear()} ${AppConfig.name}. All rights reserved.`}
+                {t('copyright', { year, appName: AppConfig.name })}
               </p>
               <p className="mt-1">
-                {t.rich('made_with', {
+                {t.rich('made-with', {
                   author: () => (
                     <a
                       href="https://nextjs-boilerplate.com"

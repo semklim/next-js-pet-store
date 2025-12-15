@@ -1,20 +1,18 @@
 'use client';
 
 import type { ChangeEventHandler } from 'react';
-import { useLocale } from 'next-intl';
-import { useRouter } from 'next/navigation';
-import { usePathname } from '@/libs/I18nNavigation';
+import { useLocale, useTranslations } from 'next-intl';
+import { usePathname, useRouter } from '@/libs/I18nNavigation';
 import { routing } from '@/libs/I18nRouting';
 
 export const LocaleSwitcher = () => {
-  const router = useRouter();
   const pathname = usePathname();
+  const router = useRouter();
   const locale = useLocale();
+  const t = useTranslations('LocaleSwitcher');
 
   const handleChange: ChangeEventHandler<HTMLSelectElement> = (event) => {
-    router.push(`/${event.target.value}${pathname}`);
-    // FIXME: Uncomment this if you get problems with the page not refreshing
-    // router.refresh(); // Ensure the page takes the new locale into account related to the issue #395
+    router.replace(pathname, { locale: event.target.value });
   };
 
   return (
@@ -22,11 +20,11 @@ export const LocaleSwitcher = () => {
       defaultValue={locale}
       onChange={handleChange}
       className="border border-gray-300 font-medium focus:outline-hidden focus-visible:ring-3"
-      aria-label="lang-switcher"
+      aria-label={t('aria-label')}
     >
       {routing.locales.map(elt => (
         <option key={elt} value={elt}>
-          {elt.toUpperCase()}
+          {elt === 'en' ? t('locale-en') : t('locale-uk')}
         </option>
       ))}
     </select>

@@ -36,13 +36,12 @@ describe('Base template', () => {
         </NextIntlClientProvider>,
       );
 
-      const copyrightSection = page.getByText(/© Copyright/);
-      const copyrightLink = copyrightSection.getByRole('link');
+      const copyrightLink = page.getByRole('link', { name: 'Next.js Boilerplate' });
 
       /*
        * PLEASE READ THIS SECTION
        * We'll really appreciate if you could have a link to our website
-       * The link doesn't need to appear on every pages, one link on one page is enough.
+        * The link doesn't need to appear on every pages, one link on one page is enough.
        * Thank you for your support it'll mean a lot for us.
        */
       expect(copyrightLink).toHaveAttribute(

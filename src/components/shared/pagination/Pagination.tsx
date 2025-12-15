@@ -1,4 +1,5 @@
 import type { PaginationState } from '@/types/petCatalog.types';
+import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/shadcn/button';
 
 type PaginationProps = {
@@ -16,6 +17,8 @@ export function Pagination({
   onPrevPage,
   isPending = false,
 }: PaginationProps) {
+  const t = useTranslations('Pagination');
+
   const getPageNumbers = () => {
     const { currentPage, totalPages } = pagination;
     const pages: (number | 'ellipsis')[] = [];
@@ -46,18 +49,11 @@ export function Pagination({
   return (
     <div className="flex items-center justify-center gap-4 md:justify-between">
       <div className="hidden text-sm text-muted-foreground md:block">
-        Page
-        {' '}
-        {pagination.currentPage}
-        {' '}
-        of
-        {' '}
-        {pagination.totalPages}
-        {' '}
-        (
-        {pagination.totalCount}
-        {' '}
-        pets)
+        {t('page-summary', {
+          currentPage: pagination.currentPage,
+          totalPages: pagination.totalPages,
+          totalCount: pagination.totalCount,
+        })}
       </div>
 
       <div className="flex items-center gap-2 ">
@@ -67,7 +63,7 @@ export function Pagination({
           onClick={onPrevPage}
           disabled={!pagination.hasPrevPage || isPending}
         >
-          Previous
+          {t('previous')}
         </Button>
 
         {getPageNumbers().map((page, idx) =>
@@ -95,7 +91,7 @@ export function Pagination({
           onClick={onNextPage}
           disabled={!pagination.hasNextPage || isPending}
         >
-          Next
+          {t('next')}
         </Button>
       </div>
     </div>

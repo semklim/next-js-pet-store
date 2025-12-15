@@ -17,8 +17,8 @@ export async function generateMetadata(props: HomePageProps): Promise<Metadata> 
   });
 
   return {
-    title: t('meta_title'),
-    description: t('meta_description'),
+    title: t('meta-title'),
+    description: t('meta-description'),
   };
 }
 

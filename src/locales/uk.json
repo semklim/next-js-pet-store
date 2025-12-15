@@ -1,0 +1,75 @@
+{
+  "Index": {
+    "meta-title": "Каталог тварин — PetStore",
+    "meta-description": "Переглядайте каталог тварин із Petstore API: фільтри за статусом, пагінація та сторінка деталей."
+  },
+  "BaseTemplate": {
+    "description": "Демо-застосунок для перегляду каталогу тварин із Swagger Petstore API.",
+    "main-navigation": "Головна навігація",
+    "copyright": "© {year} {appName}. Усі права захищені.",
+    "made-with": "Зроблено з <author></author>."
+  },
+  "LocaleSwitcher": {
+    "aria-label": "Вибір мови",
+    "locale-en": "English",
+    "locale-uk": "Українська"
+  },
+  "PetCatalog": {
+    "title": "Каталог тварин",
+    "subtitle": "Переглядайте нашу добірку чудових тварин",
+    "updating": "(оновлення...)",
+    "loading-sr-only": "Завантаження...",
+    "loading-text": "Завантаження тварин...",
+    "empty-title": "Тварин не знайдено",
+    "empty-description": "Спробуйте вибрати інший статус у фільтрі"
+  },
+  "PetFilters": {
+    "title": "Фільтри",
+    "status-label": "Статус",
+    "status-all": "Усі",
+    "status-available": "Доступні",
+    "status-pending": "В очікуванні",
+    "status-sold": "Продані",
+    "results": "{count, plural, one {Знайдено # тварину} few {Знайдено # тварини} many {Знайдено # тварин} other {Знайдено # тварини}}"
+  },
+  "Pagination": {
+    "page-summary": "Сторінка {currentPage} з {totalPages} ({totalCount, plural, one {# тварина} few {# тварини} many {# тварин} other {# тварини}})",
+    "previous": "Назад",
+    "next": "Далі"
+  },
+  "PetStatus": {
+    "available": "Доступний",
+    "pending": "В очікуванні",
+    "sold": "Проданий",
+    "unknown": "Невідомо"
+  },
+  "PetCard": {
+    "unknown-pet": "Невідома тварина",
+    "uncategorized": "Без категорії",
+    "tag-fallback": "Тег"
+  },
+  "PetDetail": {
+    "breadcrumb-home": "Головна",
+    "breadcrumb-catalog": "Каталог тварин",
+    "meta-title": "{name} — PetStore",
+    "meta-description": "Перегляньте деталі про {name}{categorySuffix}",
+    "not-found-title": "Тварину не знайдено"
+  },
+  "PetInfo": {
+    "pet-id": "ID тварини",
+    "category": "Категорія",
+    "unknown": "Невідомо",
+    "tags": "Теги",
+    "unnamed": "Без назви",
+    "status": "Статус",
+    "category-id": "(ID: {id})"
+  },
+  "PetImageGallery": {
+    "no-images": "Зображення відсутні",
+    "image-alt": "{name} — зображення"
+  },
+  "PetDetailLoading": {
+    "loading-sr-only": "Завантаження...",
+    "loading-text": "Завантаження інформації про тварину..."
+  }
+}

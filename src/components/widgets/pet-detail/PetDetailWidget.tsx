@@ -1,4 +1,5 @@
 import type { Pet } from '@/types/backend';
+import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/shadcn/badge';
 import {
   Breadcrumb,
@@ -18,19 +19,26 @@ type PetDetailWidgetProps = {
 };
 
 export function PetDetailWidget({ pet }: PetDetailWidgetProps) {
+  const t = useTranslations('PetDetail');
+  const tStatus = useTranslations('PetStatus');
+  const statusKey
+    = pet.status === 'available' || pet.status === 'pending' || pet.status === 'sold'
+      ? pet.status
+      : 'unknown';
+
   return (
     <div className="container mx-auto px-4 py-8">
       <Breadcrumb className="mb-6">
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href="/">Home</Link>
+              <Link href="/">{t('breadcrumb-home')}</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href="/">Pet Catalog</Link>
+              <Link href="/">{t('breadcrumb-catalog')}</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
@@ -58,7 +66,7 @@ export function PetDetailWidget({ pet }: PetDetailWidgetProps) {
                           : 'outline'
                     }
                   >
-                    {pet.status}
+                    {tStatus(statusKey)}
                   </Badge>
                 )}
               </div>

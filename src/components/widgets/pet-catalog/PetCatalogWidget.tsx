@@ -1,6 +1,7 @@
 'use client';
 
 import type { PaginatedPetsResult } from '@/types/petCatalog.types';
+import { useTranslations } from 'next-intl';
 import { EmptyState } from '@/components/shared/empty-state/EmptyState';
 import { GridLayout } from '@/components/shared/GridLayout';
 import { Pagination } from '@/components/shared/pagination/Pagination';
@@ -13,6 +14,7 @@ type PetCatalogWidgetProps = {
 };
 
 export function PetCatalogWidget({ initialPets }: PetCatalogWidgetProps) {
+  const t = useTranslations('PetCatalog');
   const {
     pets,
     isPending,
@@ -28,10 +30,10 @@ export function PetCatalogWidget({ initialPets }: PetCatalogWidgetProps) {
   return (
     <div className="container mx-auto space-y-8">
       <div>
-        <h1 className="text-4xl font-bold tracking-tight">Pet Catalog</h1>
+        <h1 className="text-4xl font-bold tracking-tight">{t('title')}</h1>
         <p className="mt-2 text-lg text-muted-foreground">
-          Browse our collection of amazing pets
-          {isPending && ' (updating...)'}
+          {t('subtitle')}
+          {isPending && ` ${t('updating')}`}
         </p>
       </div>
 
@@ -55,19 +57,17 @@ export function PetCatalogWidget({ initialPets }: PetCatalogWidgetProps) {
                       className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-current border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]"
                       role="status"
                     >
-                      <span className="sr-only">
-                        Loading...
-                      </span>
+                      <span className="sr-only">{t('loading-sr-only')}</span>
                     </div>
-                    <p className="mt-4 text-sm text-muted-foreground">Loading pets...</p>
+                    <p className="mt-4 text-sm text-muted-foreground">{t('loading-text')}</p>
                   </div>
                 </div>
               )
             : isEmpty
               ? (
                   <EmptyState
-                    title="No pets found"
-                    description="Try selecting a different status filter"
+                    title={t('empty-title')}
+                    description={t('empty-description')}
                     icon={(
                       <svg
                         className="h-12 w-12"
